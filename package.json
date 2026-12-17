@@ -1,0 +1,15 @@
+{
+  "name": "signal-desk-public-handoff",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Signal Desk 的本地模拟和卡密订单核心交接模板",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

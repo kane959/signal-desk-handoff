@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08151e">
+  <title>卡密兑换 · Signal Desk</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body class="customer">
+  <header class="top wrap">
+    <a class="brand" href="/"><img src="/mark.svg" alt="" width="32" height="32">Signal Desk</a>
+    <nav>
+      <span class="mode" id="mode-label">连接中</span>
+      <button class="link" id="help" type="button"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.1a2.5 2.5 0 1 1 3.6 2.3q-1.2.5-1.2 2.1M12 16.5v.1"/></svg>使用帮助</button>
+    </nav>
+  </header>
+  <noscript>请启用 JavaScript 后刷新页面。</noscript>
+  <main class="wrap stage">
+    <div class="art" aria-hidden="true"><img src="/sim.svg" width="620" height="530" alt=""></div>
+    <div class="desk">
+      <section id="entry">
+        <h1>卡密兑换</h1>
+        <p class="description">输入卡密，领取一个虚构号码。</p>
+        <form id="redeem-form" novalidate>
+          <label for="card-code">卡密</label>
+          <div class="input-wrap">
+            <input type="text" id="card-code" placeholder="请输入或粘贴卡密" maxlength="64" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="redeem-message">
+            <button type="button" id="paste" class="subtle"><svg class="icon" viewBox="0 0 24 24"><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="8" y="3" width="8" height="4" rx="1.5"/><path d="M9 12h6m-6 4h4"/></svg>粘贴</button>
+          </div>
+          <div id="choice-box" hidden>
+            <div class="row">
+              <label for="application">选择套餐</label>
+              <button class="subtle" type="button" id="refresh-options">刷新列表</button>
+            </div>
+            <input id="search-app" type="search" placeholder="搜索套餐名称" aria-label="搜索套餐" autocomplete="off" maxlength="80">
+            <select id="application" aria-describedby="app-note"></select>
+            <p class="small" id="app-note">查看列表不会扣卡，确认后只能兑换一次。</p>
+          </div>
+          <div class="message" role="status" id="redeem-message"></div>
+          <button type="submit" id="redeem" class="primary" disabled><span>领取号码</span><svg class="icon" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </form>
+        <div class="sample" id="demo-note" hidden>
+          <div><span>试用卡密</span><code>DEMO-2026-READY</code></div>
+          <button class="subtle" id="fill" type="button">一键填入</button>
+        </div>
+      </section>
+      <section id="result-shell" hidden>
+        <div class="status" id="order-chip" role="status"></div>
+        <h1 id="result-title" tabindex="-1">兑换结果</h1>
+        <p id="order-plan"></p>
+        <div id="number-block" hidden>
+          <output id="phone-number"></output>
+          <div class="timing">
+            <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span id="expires-label"></span><time id="countdown"></time>
+          </div>
+          <button id="copy-phone" type="button" class="primary">
+            <svg class="icon" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg><span>复制号码</span>
+          </button>
+        </div>
+        <p id="order-detail" class="small" role="status"></p>
+        <button class="secondary" id="check" type="button" hidden>查询原订单</button>
+        <div class="row order-meta"><span id="order-id"></span><button class="link" id="again" type="button">兑换其他卡密</button></div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap foot">
+    <span><svg class="icon" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z"/><path d="m8.7 11.6 2.2 2.2 4.5-4.5"/></svg><span id="foot-info">仅供本机演示，不产生费用。</span></span>
+    <a href="/admin" class="link" id="manage" hidden>管理卡密 <svg class="icon" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+  </footer>
+  <dialog id="guide">
+    <form method="dialog" class="row"><h2>使用帮助</h2><button aria-label="关闭" class="close">×</button></form>
+    <h3>怎样领取演示号码？</h3>
+    <p>点击「一键填入」可使用试用卡。管理页生成的固定套餐卡可直接兑换，自选卡要先查看可选套餐。查看列表不会消耗卡密。</p>
+    <h3>可以重复领取吗？</h3>
+    <p>管理页生成的每张卡只能成功兑换一次。页面上的试用卡可以重复体验。所有号码均为虚构数据。</p>
+    <h3>刷新后还能看到号码吗？</h3>
+    <p>有效期内刷新原标签页可查看结果。关闭标签页或点击「兑换其他卡密」可能丢失订单凭证。出现「待核对」时，可复制订单号，在管理页查询。</p>
+  </dialog>
+</body>
+</html>
